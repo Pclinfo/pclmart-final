@@ -146,7 +146,7 @@ const LoadingSpinner = () => (
       <div className="animate-spin rounded-full h-32 w-32 border-t-4 border-blue-500"></div>
 
       {/* Secondary spinner (counter rotation) */}
-      <div className="absolute inset-0 animate-spin rounded-full h-32 w-32 border-r-4 border-indigo-500 animate-[spin_1.5s_linear_infinite_reverse]"></div>
+      <div className="absolute inset-0  rounded-full h-32 w-32 border-r-4 border-indigo-500 animate-[spin_1.5s_linear_infinite_reverse]"></div>
 
       {/* Pulsing center */}
       <div className="absolute left-1/2 top-1/2 -ml-8 -mt-8 h-16 w-16 rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 animate-pulse"></div>
@@ -166,7 +166,7 @@ const ProtectedRoute = ({ children }) => {
     return children;
   }
 
-  return <Navigate to="/login" replace />;
+  return <Navigate to="/admin/login" replace />;
 };
 
 const App = () => {
@@ -188,7 +188,7 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route
-        path="/login"
+        path="/admin/login"
         element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" />}
       />
       <Route
@@ -335,7 +335,7 @@ const AppRoutes = () => {
         element={
           isAuthenticated
             ? <Navigate to="/dashboard" />
-            : <Navigate to="/login" />
+            : <Navigate to="/admin/login" />
         }
       />
       {/* 404 Route */}
